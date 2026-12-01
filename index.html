@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="SHIP IT! Every ship has a story. Un portal sobre shipping, fandoms y cultura digital.">
+<title>SHIP IT! Every ship has a story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--p1:url(img/foto-1.jpg);--p2:url(img/foto-2.jpg)}
+:root{--ink:#21182D;--purple:#7654A6;--pink:#E7A9D0;--lilac:#DCD0F0;--cream:#FAF6F2;--bg:var(--cream);--fg:var(--ink);--card:#fff;--soft:var(--lilac);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17101f;--fg:#F3ECF8;--card:#2a1f39;--soft:#3a2b4f}}
+:root[data-theme="dark"]{--bg:#17101f;--fg:#F3ECF8;--card:#2a1f39;--soft:#3a2b4f}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;margin:0;letter-spacing:.01em}
+.q{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink);color:var(--cream);display:flex;align-items:center;gap:22px;padding:12px 22px;overflow-x:auto;white-space:nowrap}
+nav .logo{font-family:Anton;font-size:26px;color:var(--pink);text-decoration:none;flex:none}
+nav a.l{font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;opacity:.8;flex:none}
+nav a.l b{color:var(--pink);font-weight:700;margin-right:6px}
+nav a.l:hover{opacity:1}
+.theme{margin-left:auto;flex:none;background:none;border:1.5px solid var(--pink);color:var(--pink);border-radius:99px;padding:4px 12px;font:700 12px "DM Sans";cursor:pointer}
+section{padding:90px 22px;max-width:1120px;margin:0 auto}
+.band{max-width:none;background:var(--soft)}
+.band>.in{max-width:1076px;margin:0 auto}
+h2{font-size:clamp(44px,8vw,92px);margin-bottom:22px}
+.lead{font-size:20px;max-width:60ch}
+.tag{display:inline-block;background:var(--pink);color:var(--ink);font-weight:700;font-size:13px;padding:3px 12px;border-radius:99px;transform:rotate(-2deg);margin-bottom:14px}
+/* hero */
+.hero{min-height:88vh;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:60px}
+.hero h1{font-size:clamp(90px,17vw,210px);color:var(--purple);text-shadow:5px 5px 0 var(--pink);transform:rotate(-2deg)}
+.hero .q{font-size:clamp(26px,4vw,40px);margin:18px 0 14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{background:var(--ink);color:var(--cream);text-decoration:none;font-weight:700;padding:12px 22px;border-radius:99px;border:2px solid var(--ink);cursor:pointer;font-family:inherit;font-size:16px}
+.btn.o{background:transparent;color:var(--fg);border-color:var(--fg)}
+.btn:hover{background:var(--purple);border-color:var(--purple);color:#fff}
+.collage{position:relative;height:460px}
+.hpol{position:absolute;width:52%;aspect-ratio:3/4;background:#fff;padding:10px 10px 44px;box-shadow:0 14px 30px rgba(33,24,45,.25);animation:drop .9s cubic-bezier(.2,1.3,.4,1) both}
+.hpol .ph{height:100%;display:grid;place-items:center;font:96px Anton;color:#fff;background:linear-gradient(160deg,var(--purple),var(--ink))}
+.hpol.b .ph{background:linear-gradient(160deg,var(--pink),var(--purple))}
+.hpol i{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--ink);font:italic 500 17px "Playfair Display",serif}
+.hpol.a{left:0;top:20px;--r:-7deg;transform:rotate(-7deg)}
+.hpol.b{right:0;top:120px;--r:6deg;transform:rotate(6deg);animation-delay:.25s}
+.heart{position:absolute;left:41%;top:46%;font-size:64px;color:var(--pink);z-index:3;text-shadow:0 3px 0 var(--ink);animation:beat 1.8s ease-in-out 1.2s infinite}
+@keyframes drop{from{opacity:0;transform:translateY(-120px) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes beat{50%{transform:scale(1.18)}}
+.snote{font-size:13px;opacity:.7;margin-top:8px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
+.card{background:var(--card);border-radius:22px;padding:24px;border:2px solid var(--ink)}
+.card:nth-child(2n){border-radius:6px 30px 6px 30px}
+.card h3{font-size:28px;margin-bottom:10px;color:var(--purple)}
+.card p{margin:0}
+.callout{margin-top:28px;border-left:6px solid var(--purple);background:var(--card);padding:16px 22px;border-radius:0 18px 18px 0;font-size:16px}
+/* infographics */
+.info{background:var(--card);border:2px solid var(--ink);border-radius:28px;padding:28px;margin-top:36px;box-shadow:8px 8px 0 var(--pink)}
+.info h3{font-size:34px;color:var(--purple);margin-bottom:6px}
+/* tweets */
+.tw{background:var(--card);border-radius:20px;padding:18px;border:2px dashed var(--purple);font-size:15px}
+.tw b{display:block;font-size:14px}.tw span{opacity:.6;font-size:13px}
+.tw p{margin:8px 0 0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+footer{background:var(--ink);color:var(--cream);text-align:center;padding:60px 22px calc(60px + env(safe-area-inset-bottom,0px))}
+footer .logo{font:60px Anton;color:var(--pink)}
+@media(max-width:800px){.hero,.about{grid-template-columns:1fr}.collage{height:400px}section{padding:64px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.igc{max-width:560px;margin:40px auto 0}
+/* infografias */
+.fr{position:relative;width:100%}
+.sheet{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background:radial-gradient(rgba(118,84,166,.15) 2.5px,transparent 3px) 0 0/34px 34px var(--w);border:4px solid var(--k);border-radius:34px;padding:88px 64px 56px;display:flex;flex-direction:column;gap:20px;font-size:27px;font-family:"DM Sans",system-ui,sans-serif;line-height:1.4;color:var(--k);--r:#E7A9D0;--k:#21182D;--g:#7654A6;--l:#DCD0F0;--w:#FAF6F2}
+.sheet .six{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;position:relative}
+.sheet h1{grid-column:span 4;align-self:center;font:400 74px/1 Anton,Impact,sans-serif;margin:0;color:var(--g);text-shadow:4px 4px 0 var(--r);letter-spacing:.01em}
+.sheet .lead{grid-column:span 4;font:italic 500 29px/1.35 "Playfair Display",Georgia,serif}
+.sheet .big{grid-column:span 2;text-align:right;font:400 140px/.9 Anton,Impact,sans-serif;color:var(--g);text-shadow:5px 5px 0 var(--r)}
+.sheet .big u{display:block;height:12px;border-radius:9px;background:var(--r);margin-top:10px;text-decoration:none}
+.sheet .c3{grid-column:span 3}
+.sheet .c6{grid-column:span 6}
+.sheet .fi h4{margin:0 0 6px;font:400 38px/1 Anton,Impact,sans-serif;color:var(--g);display:flex;gap:10px;align-items:center}
+.sheet .fi p{margin:0;font-size:24px}
+.sheet .fi small{display:block;color:var(--g);font:italic 500 23px "Playfair Display",Georgia,serif;margin-top:4px}
+.sheet h3{margin:0 0 12px;font:400 38px/1 Anton,Impact,sans-serif;color:var(--g)}
+.sheet .rl{font-size:21px;font-weight:500;margin:9px 0 3px}
+.sheet .pr{display:grid;grid-template-columns:1fr 1fr;height:34px}
+.sheet .pr div{display:flex}
+.sheet .la{justify-content:flex-end}
+.sheet .lb{border-left:4px solid var(--k)}
+.sheet .pr i{display:block;height:100%}
+.sheet .la i{background:var(--k);border-radius:22px 0 0 22px}
+.sheet .la i.r{background:var(--r);box-shadow:inset 0 0 0 3px var(--k)}
+.sheet .lb i{background:var(--g);border-radius:0 22px 22px 0}
+.sheet .st{display:flex;height:62px;margin-bottom:10px;border:3px solid var(--k);border-radius:20px;overflow:hidden}
+.sheet .st b{display:grid;place-items:center;font-size:21px;color:#fff;overflow:hidden}
+.sheet .lg{font-size:19px;display:flex;gap:12px;flex-wrap:wrap}
+.sheet .lg i{display:inline-block;width:14px;height:14px;margin-right:5px}
+.sheet .tr{position:relative;height:3px;background:var(--l);margin:26px 8px 6px}
+.sheet .tr s{position:absolute;top:-14px;width:31px;height:31px;border-radius:50%;margin-left:-15px;border:3px solid var(--k)}
+.sheet .note{border-left:8px solid var(--g);background:#fff;padding:16px 24px;border-radius:0 22px 22px 0;font-size:25px}
+.sheet .src{margin-top:auto;border-top:3px dashed var(--g);padding-top:16px;font-size:20px;color:#5b4d6b;line-height:1.45}
+.sheet .br{position:absolute;left:64px;top:26px;font:400 34px/1 Anton,Impact,sans-serif;color:var(--g)}
+.sheet .br span{font:italic 500 20px "Playfair Display",Georgia,serif;color:var(--k);margin-left:10px}
+.sheet .ex{position:absolute;right:64px;top:26px;background:var(--r);color:var(--k);font:700 17px "DM Sans",sans-serif;padding:4px 14px;border-radius:99px;transform:rotate(-2deg)}
+.sheet .av{width:68px;height:68px;border-radius:50%;background:var(--l);border:4px solid var(--k);display:grid;place-items:center;font-size:34px;flex:none}
+.sheet .fi{display:flex;gap:16px;align-items:flex-start}
+.sheet .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sheet .pc{background:#fff;border:3px solid var(--k);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:3px;transform:rotate(-1deg)}
+.sheet .pc:nth-child(2n){border-radius:6px 26px 6px 26px;transform:rotate(1deg)}
+.sheet .pc .av{width:54px;height:54px;font-size:27px;background:var(--r);border-width:3px}
+.sheet .pc b{font:400 28px/1 Anton,Impact,sans-serif;color:var(--g);margin-top:6px}
+.sheet .pc span{font-size:19px;line-height:1.25}
+.sheet .pl{display:flex;gap:10px;flex:none}
+.sheet .pl span{width:54px;height:54px;border-radius:50%;border:3px solid var(--k);display:grid;place-items:center;background:#fff;color:var(--k)}
+.sheet .pl span.on{background:var(--k);color:var(--r)}
+.sheet .pl svg{width:27px;height:27px}
+.sheet .src{display:flex;gap:20px;align-items:center;justify-content:space-between}
+.sheet .ic{width:28px;height:28px;vertical-align:-7px;margin-right:8px;color:var(--g)}
+.sheet .big small{display:block;font:italic 500 21px/1.2 "Playfair Display",Georgia,serif;color:var(--k);margin-top:10px}
+.sheet .ph{grid-column:span 2;position:relative;height:312px}
+.sheet .pol{position:absolute;background:#fff;padding:10px 10px 44px;box-shadow:0 12px 24px rgba(33,24,45,.25)}
+.sheet .pol::before{content:"";position:absolute;left:50%;top:-14px;width:80px;height:28px;margin-left:-40px;background:rgba(231,169,208,.85);transform:rotate(-3deg)}
+.sheet .pol div{background:center/cover}
+.sheet .pol i{position:absolute;left:0;right:0;bottom:11px;text-align:center;font:italic 500 18px "Playfair Display",Georgia,serif}
+.sheet .pa{left:0;top:6px;width:196px;transform:rotate(-5deg)}
+.sheet .pa div{aspect-ratio:1}
+.sheet .pb{right:-12px;top:128px;width:236px;transform:rotate(4deg)}
+.sheet .pb div{aspect-ratio:16/10}
+.sheet .hs{position:absolute;left:-14px;top:212px;z-index:3;background:var(--r);border:3px solid var(--k);border-radius:99px;padding:5px 16px;font:700 22px "DM Sans",sans-serif;transform:rotate(-5deg)}
+.sheet .hh{position:absolute;right:0;top:-6px;width:58px;height:58px;color:var(--r);z-index:3;filter:drop-shadow(0 3px 0 var(--k))}
+</style>
+</head>
+<body>
+<nav aria-label="Principal">
+<a class="logo" href="#home">SHIP IT!</a>
+<a class="l" href="#home"><b>01</b>HOME</a>
+<a class="l" href="#shipping"><b>02</b>WHAT IS SHIPPING?</a>
+<a class="l" href="#caso"><b>03</b>THE HAALLINGHAM CASE</a>
+<a class="l" href="#fandom"><b>04</b>INSIDE THE FANDOM</a>
+<a class="l" href="#viral"><b>05</b>FROM FAN TO VIRAL</a>
+<a class="l" href="#about"><b>06</b>ABOUT US</a>
+<button class="theme" id="theme" aria-label="Cambiar entre modo claro y oscuro">Modo</button>
+</nav>
+
+<section class="hero" id="home">
+<div>
+<span class="tag">Un portal sobre cultura digital</span>
+<h1>SHIP IT!</h1>
+<p class="q">Every ship has a story.</p>
+<p class="lead">Un espacio digital dedicado a explorar el shipping, los fandoms y las historias que nacen en las comunidades de internet. Partimos con un caso: <strong>Haallingham</strong>, el ship que los fans arman entre Erling Haaland y Jude Bellingham.</p>
+<div class="btns"><a class="btn" href="#shipping">Empezar a leer</a><a class="btn o" href="#infografias">Ver las 3 infografías</a></div>
+</div>
+<div>
+<div class="collage" aria-hidden="true">
+<div class="hpol a"><div class="ph" style="background:url(img/foto-1.jpg) center/cover"></div><i>Borussia Dortmund</i></div>
+<div class="hpol b"><div class="ph" style="background:url(img/foto-2.jpg) 62% 50%/cover"></div><i>Una gala, mil teorías</i></div>
+<div class="heart">♥</div>
+</div>
+<p class="snote">Fotos de referencia. Agrega aquí el crédito de cada imagen.</p>
+</div>
+</section>
+
+<div class="band" style="background:var(--soft)"><section id="shipping" style="max-width:1120px">
+<span class="tag">02 · Entendiendo el fenómeno</span>
+<h2>What is shipping?</h2>
+<p class="lead">Shippear viene de <em>relationship</em>: es desear que dos personas, reales o ficticias, estén juntas en una historia. Y se hace en comunidad.</p>
+<div class="grid">
+<div class="card"><h3>¿Qué significa?</h3><p>Apoyar una pareja imaginada. El «ship» es la pareja, y quien la defiende es una shipper.</p></div>
+<div class="card"><h3>¿De dónde viene?</h3><p>Nace en los fandoms de series y ficción en internet, que acortaron <em>relationship</em> a «ship». Hoy también se usa con personas reales.</p></div>
+<div class="card"><h3>¿Qué es un fandom?</h3><p>Una comunidad de fans unida por un interés común. Se reconocen por sus códigos, memes y lenguaje propio.</p></div>
+<div class="card"><h3>¿Cómo participan?</h3><p>Publican edits, hacen memes, comentan, repostean y se ponen de acuerdo en qué interpretar.</p></div>
+</div>
+<div class="callout"><strong>Relación real vs. interpretación fan.</strong> Un ship es una lectura creativa de los fans. No afirma nada sobre la vida personal de nadie.</div>
+
+<div class="info igc" id="infografias"><h3>Infografía 1: ¿Qué es el shipping?</h3><p>Formato 9:16, lista para compartir.</p><div class="igs" data-i="0"></div></div>
+</section></div>
+
+<section id="caso">
+<span class="tag">03 · El caso protagonista</span>
+<h2>The Haallingham case</h2>
+<p class="lead">Haallingham es el nombre que los fans le dieron a la unión de <strong>Haal</strong>and y Belling<strong>ham</strong>. Es una interpretación de la comunidad, no una relación confirmada.</p>
+<div class="grid">
+<div class="card"><h3>Erling Haaland</h3><p>Delantero noruego, conocido por su físico y su olfato goleador.</p></div>
+<div class="card"><h3>Jude Bellingham</h3><p>Mediocampista inglés, conocido por su liderazgo y su gran presencia en cancha.</p></div>
+<div class="card"><h3>¿Qué despertó el interés?</h3><p>Dos figuras jóvenes del fútbol de élite, que se cruzan en partidos grandes y son muy comentadas en redes.</p></div>
+</div>
+<div class="callout"><strong>Importante.</strong> Todo lo que verás en esta sección son interpretaciones de fans. No se le atribuye una relación sentimental real a ningún jugador.</div>
+
+<div class="info igc"><h3>Infografía 2: ¿cómo se construye un ship?</h3><p>Formato 9:16, lista para compartir.</p><div class="igs" data-i="1"></div></div>
+</section>
+
+<div class="band"><section id="fandom" style="max-width:1120px">
+<span class="tag">04 · Dentro de la comunidad</span>
+<h2>Inside the fandom</h2>
+<p class="lead">Detrás de cada ship hay personas que buscan pasarlo bien, crear y sentirse parte de algo.</p>
+<div class="grid">
+<div class="card"><h3>¿Por qué shippean?</h3><p>Por diversión, por emoción y por el gusto de contar historias a muchas manos.</p></div>
+<div class="card"><h3>Memes y edits</h3><p>Son el idioma del fandom: una imagen o un video corto resume una teoría completa.</p></div>
+<div class="card"><h3>Teorías colectivas</h3><p>Cada comentario suma una pista. La narrativa no tiene un solo autor, la escribe la comunidad.</p></div>
+<div class="card"><h3>Pertenencia</h3><p>Entender un chiste interno es una forma de decir «yo también estoy aquí».</p></div>
+</div>
+<h3 style="font-size:36px;margin-top:44px;color:var(--purple)">Así suena en X</h3>
+<p class="snote" style="margin-bottom:14px">Ejemplos ilustrativos escritos para este portal. Si usas publicaciones reales, cita la fuente y protege la privacidad de las personas.</p>
+<div class="grid">
+<div class="tw"><b>@usuaria_ejemplo <span>· ilustrativo</span></b><p>no es que lo shippee, es que la cámara los encuentra siempre 😭</p></div>
+<div class="tw"><b>@editora_ejemplo <span>· ilustrativo</span></b><p>hice un edit de 15 segundos y ya tengo teoría para toda la temporada</p></div>
+<div class="tw"><b>@fan_ejemplo <span>· ilustrativo</span></b><p>el hilo de teorías creció más rápido que el partido</p></div>
+</div>
+</section></div>
+
+<section id="viral">
+<span class="tag">05 · De fandom a fenómeno</span>
+<h2>From fan to viral</h2>
+<p class="lead">X funciona como una gran plaza: cada repost, comentario y tendencia empuja la historia un poco más lejos.</p>
+<div class="grid">
+<div class="card"><h3>El rol de X</h3><p>Su formato breve y su ritmo rápido favorecen que un chiste o un edit se comparta en minutos.</p></div>
+<div class="card"><h3>Reposts y tendencias</h3><p>Cuando muchas personas hablan a la vez, el tema sube a las tendencias y llega a quienes no eran del fandom.</p></div>
+</div>
+<div class="info igc"><h3>Infografía 3: de un fandom a un fenómeno viral</h3><p>Formato 9:16, lista para compartir.</p><div class="igs" data-i="2"></div></div>
+</section>
+
+<div class="band"><section id="about" style="max-width:1120px">
+<span class="tag">06 · Sobre el proyecto</span>
+<h2>About us</h2>
+<p class="lead">SHIP IT! no es una página de fans. Es un proyecto de divulgación sobre cultura digital.</p>
+<div class="about">
+<div class="card"><h3>¿Qué es SHIP IT!?</h3><p>Un portal que explica cómo nacen y se expanden las historias en los fandoms, con el caso Haallingham como punto de partida.</p></div>
+<div class="card"><h3>Objetivo</h3><p>Hacer entendible el shipping con infografías y textos cercanos, para que cualquiera pueda explorarlo.</p></div>
+<div class="card"><h3>Enfoque</h3><p>Investigación y contenido periodístico, con tono divertido y espontáneo.</p></div>
+<div class="card"><h3>Público</h3><p>Jóvenes que viven las redes sociales, y personas curiosas por entender qué pasa en ellas.</p></div>
+</div>
+</section></div>
+
+<footer>
+<div class="logo">SHIP IT!</div>
+<p class="q" style="font-size:24px;margin:6px 0">Every ship has a story.</p>
+<p style="opacity:.6;font-size:14px">Proyecto de divulgación sobre cultura digital. Haallingham es una interpretación de fans.</p>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+// tema
+const root=document.documentElement;
+let dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const applyTheme=()=>root.dataset.theme=dark?'dark':'light';applyTheme();
+$('#theme').onclick=()=>{dark=!dark;applyTheme()};
+// === EDITA AQUÍ: textos y números de cada infografía ===
+const D=[
+{t:"Ante la misma foto, los fans comentan gestos y la prensa, goles",
+ lead:"Ambos medios hablaron de Haaland y Bellingham, pero eligieron mirar cosas distintas: los fans, el vínculo imaginado; la prensa deportiva, el rendimiento.",
+ A:["Fans en X","Publicaciones de la muestra","«Se miran como si ya lo supieran»"],B:["Prensa deportiva","Notas de la muestra","«Duelo de delanteros en la Champions»"],
+ bt:"Elementos mencionados",bars:[["Gestos y miradas",8,2],["Memes y edits",5,1],["Goles y estadísticas",2,9],["Declaraciones",1,6]],
+ ft:"Encuadre (100 %)",fl:["Entretenimiento","Deporte","Otros"],fa:[70,20,10],fb:[10,75,15],
+ dt:"Cifras informadas",dots:[["Reposts (miles)",120,15,150],["Comentarios (miles)",60,20,100]],
+ note:"Dos publicaciones no representan a todo un medio ni a todo un fandom. Es una muestra pequeña, pensada para ilustrar la diferencia.",
+ src:"Fuentes: [enlaces por completar]. Recolección: [fecha]. Coincidencia entre quienes clasificaron: [__ %]."},
+{t:"Con el mismo partido, unos ven una historia y otros, un duelo",
+ lead:"El fandom shipper convierte un cruce en la cancha en una narrativa; el fandom futbolero lo lee como competencia. Los dos usan el mismo material.",
+ A:["Fandom shipper","Publicaciones de la muestra","«Haallingham es canon»"],B:["Fandom futbolero","Publicaciones de la muestra","«Quién gana el duelo»"],
+ bt:"Recursos usados",bars:[["Edits",9,3],["Memes",6,4],["Teorías",7,1],["Estadísticas",1,8]],
+ ft:"Encuadre (100 %)",fl:["Ship","Rivalidad","Otros"],fa:[80,10,10],fb:[5,85,10],
+ dt:"Cifras informadas",dots:[["Edits publicados",90,30,120],["Hilos de teorías",40,5,50]],
+ note:"Haallingham es una interpretación de fans. Esta infografía compara usos del mismo material y no afirma nada sobre la vida de los jugadores.",
+ src:"Fuentes: [enlaces por completar]. Recolección: [fecha]. Coincidencia entre quienes clasificaron: [__ %]."},
+{t:"El primer día lo mueven los fans; la semana siguiente, los medios",
+ lead:"Un ship pasa de comunidad pequeña a tema masivo cuando salta de las cuentas de fans a las de memes y, después, a los medios.",
+ A:["Primeras 24 horas","Cuentas de la muestra","«Alguien subió el edit»"],B:["Una semana después","Cuentas de la muestra","«Ya es tendencia»"],
+ bt:"Quién publica",bars:[["Cuentas de fans",9,3],["Cuentas de memes",4,7],["Medios deportivos",1,6],["Medios generales",0,4]],
+ ft:"Encuadre (100 %)",fl:["Fandom","Memes","Medios"],fa:[75,20,5],fb:[25,35,40],
+ dt:"Cifras informadas",dots:[["Reposts (miles)",10,140,150],["Menciones de medios",1,12,15]],
+ note:"Una publicación viral no prueba el comportamiento de toda la red. La muestra es pequeña y es de ejemplo.",
+ src:"Fuentes: [enlaces por completar]. Recolección: [fecha]. Coincidencia entre quienes clasificaron: [__ %]."}
+];
+// ========================================================
+const C=["#21182D","#7654A6","#E7A9D0"],T=["#fff","#fff","#21182D"];
+const IC={
+x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.2v13.2a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .8.1V9.2a6 6 0 1 0 5.2 5.9V8.4a7.3 7.3 0 0 0 4.1 1.3V6.5A4.2 4.2 0 0 1 16.6 2z"/></svg>',
+ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.200 0-7.800.4a2.5 2.5 0 0 0-1.800 1.800C2 8.800 2 12 2 12s0 3.200.4 4.800a2.5 2.5 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.5 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg>',
+heart:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-5.400-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.600-8 11-8 11z"/></svg>',
+rt:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
+cm:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.800 7L3 21l2-5.400A8 8 0 1 1 21 12z"/></svg>',
+hash:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3L7 21M17 3l-2 18M4 9h17M3 15h17"/></svg>'};
+const EA=["💜","💜","🌱"],EB=["📰","⚽","🔥"];
+const PER={sh:["💜","La shipper","Lee gestos y arma la historia"],ed:["🎞️","La editora","Convierte un momento en edit"],fu:["⚽","El futbolero","Pide goles, no teorías"],me:["😂","La meme-lord","Lo vuelve chiste y circula"],cu:["🔎","El curioso","Llega por la tendencia"],pr:["📰","La prensa","Cuenta el partido"],fa:["🌱","El primer fan","Lo publica antes que nadie"]};
+const PS=[["sh","ed","fu","pr"],["sh","ed","me","fu"],["fa","me","cu","pr"]];
+const CAP=[["Borussia Dortmund","Una gala, mil teorías"],["Compañeros de equipo","Una mirada, mil lecturas"],["El origen del ship","Una gala, mil teorías"]];
+const ico=l=>/repost/i.test(l)?"rt":/coment/i.test(l)?"cm":/menci|edit|hilo/i.test(l)?"hash":"heart";
+function build(d,i){
+ const mx=Math.max(...d.bars.flatMap(r=>[r[1],r[2]])),ma=Math.max(...d.bars.map(r=>r[1]));
+ const rr=d.bars[0],big="×"+Math.round(rr[1]/Math.max(rr[2],1));
+ const gap=d.dots.map(r=>Math.abs(r[1]-r[2])/r[3]),gm=gap.indexOf(Math.max(...gap));
+ const st=(a)=>`<div class="st">${a.map((v,k)=>`<b style="width:${v}%;background:${C[k]};color:${T[k]}">${v>=8?v+"%":""}</b>`).join("")}</div>`;
+ const fi=(m,c,e)=>`<div class="fi c3"><div class="av" style="border-color:${c}">${e}</div><div><h4>${m[0]}</h4><p>${m[1]}</p><small>${m[2]}</small></div></div>`;
+ const ph=`<div class="ph"><div class="pol pa"><div style="background-image:var(--${i==1?"p2":"p1"});background-position:${i==1?"22% 50%":"center"}"></div><i>${CAP[i][0]}</i></div><div class="pol pb"><div style="background-image:var(--p2)"></div><i>${CAP[i][1]}</i></div><div class="hs">#Haallingham</div><svg class="hh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.400-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.600-8 11-8 11z"/></svg></div>`;
+ return `<div class="fr"><div class="sheet"><div class="ex">EJEMPLO</div><div class="br">SHIP IT!<span>Every ship has a story</span></div>
+ <div class="six"><h1>${d.t}</h1>${ph}</div>
+ <div class="six"><div class="lead">${d.lead}</div><div class="big">${big}<u></u><small>veces más «${rr[0].toLowerCase()}» en ${d.A[0]} que en ${d.B[0]}</small></div></div>
+ <div class="six">${fi(d.A,"#21182D",EA[i])}${fi(d.B,"#7654A6",EB[i])}</div>
+ <div><h3>${d.bt}</h3>${d.bars.map(r=>`<div class="rl">${r[0]}: ${r[1]} | ${r[2]}</div><div class="pr"><div class="la"><i class="${r[1]===ma&&r===d.bars.find(x=>x[1]===ma)?"r":""}" style="width:${r[1]/mx*100}%"></i></div><div class="lb"><i style="width:${r[2]/mx*100}%"></i></div></div>`).join("")}</div>
+ <div class="six"><div class="c3"><h3>${d.ft}</h3>${st(d.fa)}${st(d.fb)}<div class="lg">${d.fl.map((l,k)=>`<span><i style="background:${C[k]};border:1px solid #ccc"></i>${l}</span>`).join("")}</div><div class="lg" style="margin-top:6px">Arriba: ${d.A[0]} · Abajo: ${d.B[0]}</div></div>
+ <div class="c3"><h3>${d.dt}</h3>${d.dots.map((r,k)=>`<div class="rl" style="margin-top:16px">${IC[ico(r[0])]}${r[0]}</div><div class="tr"><s style="left:${r[1]/r[3]*100}%;background:#21182D"></s><s style="left:${r[2]/r[3]*100}%;background:${k===gm?"var(--r)":"#7654A6"}"></s></div>`).join("")}<div class="lg" style="margin-top:12px"><span><i style="background:#21182D"></i>${d.A[0]}</span><span><i style="background:#7654A6"></i>${d.B[0]}</span></div></div></div>
+ <div><h3>Prototipos de fans</h3><div class="pg">${PS[i].map(k=>`<div class="pc"><div class="av">${PER[k][0]}</div><b>${PER[k][1]}</b><span>${PER[k][2]}</span></div>`).join("")}</div></div>
+ <div class="note"><b>Limitación.</b> ${d.note}</div>
+ <div class="src"><div>${d.src}</div><div class="pl">${["x","tt","ig","yt"].map(k=>`<span class="${k=="x"?"on":""}">${IC[k]}</span>`).join("")}</div></div></div></div>`;
+}
+
+document.querySelectorAll('.igs').forEach(e=>e.innerHTML=build(D[+e.dataset.i],+e.dataset.i));
+function fit(){document.querySelectorAll(".fr").forEach(f=>{const s=f.clientWidth/1080;f.querySelector(".sheet").style.transform=`scale(${s})`;f.style.height=1920*s+"px"})}
+addEventListener("resize",fit);fit();
+</script>
+</body>
+</html>
